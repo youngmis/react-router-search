@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 
 const NewTodo = ({ addTodo }) => {
@@ -5,10 +6,20 @@ const NewTodo = ({ addTodo }) => {
   const [description, setDescription] = useState("");
 
   // TODO 13: useNavigate를 사용하세요
+  const navigate = useNavigate();
 
   // TODO 14: addTodo 호출 후 목록 페이지로 이동하세요
   const handleSubmit = (e) => {
     e.preventDefault();
+    !title
+      ? alert("제목을 입력하세요!")
+      : addTodo({
+          id: Date.now(),
+          title: title,
+          description: description,
+          done: false,
+        });
+    navigate("/todos");
   };
 
   return (

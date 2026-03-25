@@ -1,11 +1,18 @@
+import { useSearchParams, Link } from "react-router-dom";
+
 const TodoList = ({ todos, toggleTodo }) => {
   // TODO 5: useSearchParams로 URL 검색 파라미터를 관리하세요
+  const [searchParams, newSearchParams] = useSearchParams();
+
   // TODO 6: keyword에 따라 todos를 필터링하세요
-  const filteredTodos = todos;
+  const filteredTodos = todos.filter((todo) =>
+    todo.title.includes(searchParams.get("keyword") || ""),
+  );
 
   // TODO 7: 검색어 변경 시 URL의 searchParams를 업데이트하세요
   const handleSearch = (e) => {
     const value = e.target.value;
+    newSearchParams({ keyword: value });
   };
 
   return (
@@ -37,7 +44,9 @@ const TodoList = ({ todos, toggleTodo }) => {
               {todo.title}
             </span>
             {/* TODO 8: 상세 페이지로 이동하는 Link를 만드세요 */}
-            <span style={{ color: "#2196f3", fontSize: "14px" }}>상세</span>
+            <Link to={`/todos/${todo.id}`}>
+              <span style={{ color: "#2196f3", fontSize: "14px" }}>상세</span>
+            </Link>
           </div>
         ))
       )}

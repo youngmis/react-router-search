@@ -19,13 +19,27 @@ const App = () => {
   }, []);
 
   // TODO 1: addTodo 함수 (POST 요청 → setTodos)
-  const addTodo = async (newTodo) => {};
+  const addTodo = async (newTodo) => {
+    setTodos([...todos, newTodo]);
+  };
 
   // TODO 2: toggleTodo 함수 (PATCH 요청 → setTodos)
-  const toggleTodo = async (id) => {};
+  const toggleTodo = async (id) => {
+    const newtodos = todos.map((todo) => {
+      if (todo.id === id) {
+        return { ...todo, done: !todo.done };
+      } else {
+        return todo;
+      }
+    });
+    setTodos(newtodos);
+  };
 
   // TODO 3: deleteTodo 함수 (DELETE 요청 → setTodos)
-  const deleteTodo = async (id) => {};
+  const deleteTodo = async (id) => {
+    const deletetodos = todos.filter((todo) => todo.id !== id);
+    setTodos(deletetodos);
+  };
 
   return (
     <div className="app">
@@ -35,14 +49,18 @@ const App = () => {
       <nav className="nav">
         <NavLink
           to="/"
-          className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}
+          className={({ isActive }) =>
+            isActive ? "nav-link active" : "nav-link"
+          }
           end
         >
           홈
         </NavLink>
         <NavLink
           to="/todos"
-          className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}
+          className={({ isActive }) =>
+            isActive ? "nav-link active" : "nav-link"
+          }
         >
           할 일 목록
         </NavLink>
@@ -63,6 +81,7 @@ const App = () => {
             />
           </Route>
           {/* TODO 4: 404 처리 라우트 */}
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
     </div>
